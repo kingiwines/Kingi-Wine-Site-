@@ -428,7 +428,7 @@
           <div style="display:flex; flex-direction:column; border-top:2px solid rgba(43,45,47,0.5); margin-top:8px">
             <div style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid rgba(43,45,47,0.25); font-size:15px"><span style="color:#5A5E62">Bottles</span><span style="font-weight:600">{{ cartCount }}</span></div>
             <div style="display:flex; justify-content:space-between; padding:12px 0; font-size:17px"><span style="font-weight:600">Wine total</span><span style="font-weight:700">{{ cartTotal }}</span></div>
-            <div style="font-size:13px; color:#5A5E62; padding-bottom:4px">Shipping and card processing fee added at Stripe checkout.</div>
+            <div style="font-size:13px; color:#5A5E62; padding-bottom:4px">Shipping and card processing fee added at Stripe checkout. Shipping is calculated on location, not quantity.</div>
           </div>
           <div style="display:flex; gap:12px; align-items:flex-start">
             <input type="checkbox" id="checkout-age" checked="{{ checkoutAge }}" onChange="{{ toggleCheckoutAge }}" style="width:20px; height:20px; margin:2px 0 0; accent-color:#2B2D2F; flex:none">
