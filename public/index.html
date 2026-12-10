@@ -407,6 +407,11 @@
               </div>
             </sc-for>
           </div>
+          <sc-if value="{{ cartHasItems }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; margin-top:28px">
+              <button type="button" onClick="{{ goWines }}" style="background:transparent; color:#2B2D2F; font-family:inherit; font-size:15px; font-weight:600; padding:12px 20px; border:2px solid #2B2D2F; cursor:pointer">Want something else?</button>
+            </div>
+          </sc-if>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:20px; padding:56px">
@@ -766,7 +771,7 @@ class Component extends DCLogic {
         return { cart, page: "cart" };
       }),
       cartLines: s.cart.map((l, i) => ({ ...l, total: "$" + (l.qty * (l.price || 0)), inc: () => setQty(i, 1), dec: () => setQty(i, -1) })),
-      cartEmpty: s.cart.length === 0,
+      cartEmpty: s.cart.length === 0, cartHasItems: s.cart.length > 0,
       cartCount: count,
       cartTotal: "$" + s.cart.reduce((n, l) => n + l.qty * (l.price || 0), 0),
       shippingLabel: (s.cart.reduce((n, l) => n + l.qty * (l.price || 0), 0) >= this.freeShippingFromNZD || (s.promoMessage && this.freeShippingCodes.includes(s.promoCode.trim().toUpperCase()))) ? "Free" : "Calculated at payment",
