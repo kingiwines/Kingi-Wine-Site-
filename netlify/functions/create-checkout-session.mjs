@@ -3,7 +3,24 @@
 // Prices come from catalogue.mjs on the server; the browser only sends wine keys and quantities.
 
 import Stripe from "stripe";
-import { WINES, SHIPPING, MAX_BOTTLES_PER_WINE, LICENCE_LINE, FREE_SHIPPING_PROMO_CODES } from "../shop/catalogue.mjs";
+import { WINES, SHIPPING, MAX_BOTTLES_PER_WINE, LICENCE_LINE, FREE_SHIPPING_PROMO_CODES, CARD_FEE } from "../shop/catalogue.mjs";
+
+// Card processing fee, in cents, so that after any promo discount the customer covers Stripe's fee
+// on the wine (Stripe takes its % from the whole payment, so the fee is grossed up to include itself).
+// Promo codes are allowed for: a percentage code also discounts this line, so it is lifted to match.
+function cardFeeCents(wineCents, coupon) {
+  const rate = (Number(CARD_FEE && CARD_FEE.percent) || 0) / 100;
+  const fixed = Math.round((Number(CARD_FEE && CARD_FEE.fixedNZD) || 0) * 100);
+  if (!rate && !fixed) return 0;
+  const pct = coupon && coupon.percent_off ? coupon.percent_off / 100 : 0;
+  const off = coupon && coupon.amount_off && (!coupon.currency || coupon.currency === "nzd") ? coupon.amount_off : 0;
+  const base = Math.max(0, wineCents * (1 - pct) - off);
+  const target = (base + fixed) / (1 - rate) - base;
+  // A percentage code also takes its % off this line, so lift it to match. A fixed-dollar code comes
+  // off the order total once, so the fee needs no adjustment.
+  const line = pct ? target / (1 - pct) : target;
+  return Math.max(0, Math.round(line));
+}
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -59,17 +76,33 @@ export default async (req) => {
 
   // Optional promo code typed on the site. Codes are created in the Stripe Dashboard (Products > Coupons).
   let discounts;
+  let coupon = null;
   const promo = typeof body.promoCode === "string" ? body.promoCode.trim() : "";
   if (promo) {
     try {
       const found = await stripe.promotionCodes.list({ code: promo, active: true, limit: 1 });
       if (!found.data.length) return json(400, { error: `Promo code ${promo.toUpperCase()} isn’t valid. Remove it or try another.` });
       discounts = [{ promotion_code: found.data[0].id }];
+      coupon = found.data[0].coupon || null;
     } catch (err) {
       console.error("Promo lookup failed", err);
       return json(502, { error: "We couldn’t check that promo code. Please try again." });
     }
   }
+
+  const feeCents = cardFeeCents(Math.round(subtotalNZD * 100), coupon);
+  const feeLine = feeCents > 0 ? [{
+    quantity: 1,
+    price_data: {
+      currency: "nzd",
+      unit_amount: feeCents,
+      product_data: {
+        name: CARD_FEE.label,
+        description: `Covers our card payment fee (${CARD_FEE.percent}% + ${Math.round(CARD_FEE.fixedNZD * 100)}c)`,
+        metadata: { kind: "card_fee" },
+      },
+    },
+  }] : [];
 
   const params = {
     mode: "payment",
@@ -81,7 +114,7 @@ export default async (req) => {
         unit_amount: Math.round(WINES[key].priceNZD * 100),
         product_data: { name: WINES[key].name, metadata: { wine_key: key } },
       },
-    })),
+    })).concat(feeLine),
     customer_email: email,
     phone_number_collection: { enabled: true },
     shipping_address_collection: { allowed_countries: ["NZ"] },
@@ -102,7 +135,7 @@ export default async (req) => {
     custom_text: {
       submit: { message: "By paying you confirm you are 18 or over. Deliveries must be signed for by someone 18 or over. No deliveries 11pm–6am, Good Friday, Easter Sunday, Christmas Day or before 1pm on Anzac Day." },
     },
-    metadata: { age_confirmed_on_site: "yes", bottles: String(bottles) },
+    metadata: { age_confirmed_on_site: "yes", bottles: String(bottles), card_fee_nzd: (feeCents / 100).toFixed(2) },
     success_url: `${siteUrl}/success.html?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${siteUrl}/?checkout=cancelled`,
   };
