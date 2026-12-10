@@ -4,11 +4,16 @@
 // (Lives outside netlify/functions so Netlify doesn't treat it as a function.)
 
 export const WINES = {
-  syrah:    { name: "‘Bell’ Syrah 2026",              priceNZD: 62 },
+  syrah:    { name: "‘Bell’ Syrah 2026",              priceNZD: 63 },
   cabfranc: { name: "‘Hartley’ Cabernet Franc 2026",  priceNZD: 55 },
   chilled:  { name: "‘Bonnie’ Chilled Red 2026",      priceNZD: 39 },
-  rose:     { name: "‘Brae’ Rosé 2026",               priceNZD: 32 },
+  rose:     { name: "‘Brae’ Rosé 2026",               priceNZD: 34 },
 };
+
+// Card processing fee added on top of the wine at checkout, to cover Stripe's fee
+// (NZ domestic cards, Stripe standard pricing: 2.65% + 30c). Shown as its own line on Stripe's page
+// and on the customer's receipt. Set both numbers to 0 to turn it off.
+export const CARD_FEE = { percent: 2.65, fixedNZD: 0.30, label: "Card processing fee" };
 
 export const SHIPPING = {
   freeFromNZD: 300,            // free shipping when the wine total (before any promo code) is this much or more
