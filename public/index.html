@@ -106,7 +106,7 @@
           <button type="button" class="wine-row" onClick="{{ card.go }}" style="display:grid; grid-template-columns:170px minmax(0,1fr) minmax(0,1.3fr) auto; gap:48px; align-items:center; width:100%; padding:8px 0; background:none; border:none; font:inherit; color:#2B2D2F; text-align:left; cursor:pointer">
             <span style="height:290px; display:flex; align-items:center; justify-content:center">
               <sc-if value="{{ card.shot }}" hint-placeholder-val="{{ true }}">
-                <img class="wine-bottle" data-shot="{{ card.shot }}" alt="{{ card.title }}" style="display:block; height:262px; width:auto; max-width:100%; object-fit:contain; filter:blur(8px)">
+                <img class="wine-bottle" data-shot="{{ card.shot }}" alt="{{ card.title }}" style="display:block; height:262px; width:auto; max-width:100%; object-fit:contain">
               </sc-if>
             </span>
             <span style="display:flex; flex-direction:column; gap:4px">
@@ -173,7 +173,7 @@
           <div class="wine-row" onClick="{{ card.go }}" style="display:flex; flex-direction:column; cursor:pointer">
             <sc-if value="{{ card.shot }}" hint-placeholder-val="{{ false }}">
               <div style="position:relative; height:452px; box-sizing:border-box; background:#EDEDED; display:flex; align-items:center; justify-content:center; padding:32px 0">
-                <img class="wine-bottle" data-shot="{{ card.shot }}" alt="{{ card.title }}" style="display:block; height:388px; width:auto; max-width:100%; object-fit:contain; filter:blur(14px)">
+                <img class="wine-bottle" data-shot="{{ card.shot }}" alt="{{ card.title }}" style="display:block; height:388px; width:auto; max-width:100%; object-fit:contain">
                 <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none"><span class="preorder-tag is-filled" style="pointer-events:auto; border:1px solid #2B2D2F; font-size:13px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; padding:10px 16px">Pre-order</span></div>
               </div>
             </sc-if>
@@ -207,13 +207,13 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; border-top:2px solid {{ wine.rule }}; border-bottom:2px solid {{ wine.rule }}">
         <sc-if value="{{ winePhoto }}" hint-placeholder-val="{{ false }}">
           <div style="position:relative; aspect-ratio:1856/2304; box-sizing:border-box; overflow:hidden; border-right:2px solid {{ wine.rule }}">
-            <img data-shot="{{ winePhoto }}" alt="{{ wine.title }}" style="width:100%; height:100%; object-fit:cover; display:block; filter:blur(14px)">
+            <img data-shot="{{ winePhoto }}" alt="{{ wine.title }}" style="width:100%; height:100%; object-fit:cover; display:block">
             <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none"><span class="preorder-tag is-filled" style="pointer-events:auto; border:1px solid #2B2D2F; font-size:13px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; padding:10px 16px">Pre-order</span></div>
           </div>
         </sc-if>
         <sc-if value="{{ wineCutout }}" hint-placeholder-val="{{ false }}">
           <div style="position:relative; height:640px; box-sizing:border-box; background:{{ wine.ground }}; display:flex; align-items:center; justify-content:center; padding:48px 0; overflow:hidden; border-right:2px solid {{ wine.rule }}">
-            <img data-shot="{{ wine.shot }}" alt="{{ wine.title }}" style="max-width:100%; max-height:100%; width:auto; height:100%; object-fit:contain; filter:blur(14px)">
+            <img data-shot="{{ wine.shot }}" alt="{{ wine.title }}" style="max-width:100%; max-height:100%; width:auto; height:100%; object-fit:contain">
             <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none"><span class="preorder-tag is-filled" style="pointer-events:auto; border:1px solid #2B2D2F; font-size:13px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; padding:10px 16px">Pre-order</span></div>
           </div>
         </sc-if>
@@ -565,19 +565,19 @@ class Component extends DCLogic {
   wines = [
     { key: "syrah", pairings: "Barbecued Lamb Leg, Grilled Beef Kebab, Flamed Seasonal Vegetables", intro: "‘Bell’ is paying homage to a dear friend of the Kingston family, Gary Bell. The character of the wine presents a refined elegance, living up to its name.", tasting: "The 2026 ‘Bell’ opens with expressive notes of dark plum sherbet, baking spices, white pepper and liquorice.\n\nThe palate is balanced and rounded with medium to full intensity. Subtle tannins and gently integrated oak impressions give the wine structure and length.\n\nDrink now – 2038", price: 63, priceLabel: "$63", nick: "‘Bell’", variety: "Syrah", vintage: "2026", short: "Single vineyard expression from the Onetangi Valley. Naturally fermented. Impressions of Black Doris plum, clove, pepper.", name: "‘Bell’ Syrah", title: "‘Bell’ Syrah 2026", style: "Single vineyard",
       kicker: "Single vineyard · Onetangi Valley", vineyard: "Onetangi Valley", bottles: 800, production: "800 bottles",
-      shot: "uploads/bell-bottle-cut.webp",
+      shot: "uploads/bell-bottle-studio.webp",
       note: "Hand-picked from an ultra premium block above Onetangi Valley, fermented with indigenous yeast and 30% whole bunch clusters. The skins were hand plunged twice daily for 18 days, where balance was found before pressing. Aged 8 months in French Oak barriques." },
     { key: "cabfranc", pairings: "Woodfire Pizza, Steak with Chimichurri, Grilled Peach, Prosciutto and Burrata Salad", intro: "‘Hartley’ a dedication to the other half of Kingi. A product of passion, a reflection of environment, a wine full of life.", tasting: "On first impressions lifted aromas of tamarillo, violets and vanillin exude from the glass. Floral notes of rose and thyme emphasise a true varietal expression.\n\nThe palate has a harmonious balance of acid and concentration. Hints of savoury undertones and subtle tannins give the wine length, suiting this fruit forward style.\n\nDrink now – 2036", price: 55, priceLabel: "$55", nick: "‘Hartley’", variety: "Cabernet Franc", vintage: "2026", short: "Sourced from the organically managed Jurassic Ridge Vineyard. Expressive floral notes, violets, rose, tamarillo and vanillin.", name: "‘Hartley’ Cabernet Franc", title: "‘Hartley’ Cabernet Franc 2026", style: "Single vineyard",
       kicker: "Single vineyard · Church Bay", vineyard: "Jurassic Ridge", bottles: 600, production: "600 bottles",
-      shot: "uploads/hartley-bottle-cut.webp",
+      shot: "uploads/hartley-bottle-studio.webp",
       note: "Hand picked into small crates from the organically managed Jurassic Ridge Vineyard. The fruit was 100% crushed and destemmed. Allowed to ferment naturally. The skins cap was plunged by hand twice daily for 18 days. Pressed off using a traditional basket press. The wine was transferred to seasoned French and American oak barrels to age for 8 months." },
     { key: "chilled", pairings: "Fresh Fish Crudo, Baked Salmon, Balsamic Vinaigrette Oysters", intro: "‘Bonnie’ is the bright and vibrant child of the Syrah and Cabernet Franc. Made for the in between, the long summer nights and the inner child.", tasting: "Light, aromatic and youthful. Impressions of Raspberry, Boysenberry and Lemon curd. Served cold.", price: 39, priceLabel: "$39", nick: "‘Bonnie’", variety: "Chilled Red", vintage: "2026", short: "A modern Syrah and Cabernet Franc blend. Light, aromatic and youthful. Impressions of Raspberry, Boysenberry and Lemon curd. Served cold.", name: "‘Bonnie’ Chilled Red", title: "‘Bonnie’ Chilled Red 2026", style: "Blend",
       kicker: "", vineyard: "Onetangi Valley and Church Bay", hideVineyard: true, bottles: 250, production: "250 bottles",
-      shot: "uploads/bonnie-bottle-cut.webp",
+      shot: "uploads/bonnie-bottle-studio.webp",
       note: "After 5 days of maceration, juice was drained from the Syrah and Cabernet Franc ferments. The fermenting juice was transferred to stainless steel tank to complete fermentation. A touch of Albariño lees were added to the ferment giving the wine an aromatic lift. The wine was settled, lightly filtered and bottled soon after ferment to preserve the light aromatic style." },
     { key: "rose", tasting: "Tasting notes coming soon.", price: 34, priceLabel: "$34", nick: "‘Brae’", variety: "Rosé", vintage: "2026", short: "Gently whole bunch pressed. Fermented cold, producing powerful notes of red berries, candied watermelon and a touch of yellow plum.", name: "‘Brae’ Rosé", title: "‘Brae’ Rosé 2026", style: "Blend",
       kicker: "", vineyard: "Onetangi Valley and Church Bay", hideVineyard: true, bottles: 250, production: "250 bottles",
-      shot: "uploads/brae-bottle-cut.webp",
+      shot: "uploads/brae-bottle-studio.webp",
       note: "Gently whole bunch pressed to stainless steel tank. Settled and racked prior to fermentation. Fermented under cool temperatures in stainless steel tanks to preserve and amplify beautiful fruit aromas." }
   ];
 
